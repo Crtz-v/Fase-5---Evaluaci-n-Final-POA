@@ -1,0 +1,78 @@
+# ---------------------------------------------
+# Fase 5 - Fundamentos de Programación
+# Problema 3 - Control de Inventario
+# ---------------------------------------------
+
+# Función para calcular la cantidad a pedir
+def calcular_pedido(stock_actual, stock_minimo):
+    if stock_actual < 0:
+        return 0
+    elif stock_actual < stock_minimo:
+        return stock_minimo - stock_actual
+    else:
+        return 0
+
+
+# Matriz del inventario
+inventario = [
+    ["A001", "Teclado", 8, 15],
+    ["A002", "Mouse", 20, 10],
+    ["A003", "Monitor", 4, 8],
+    ["A004", "Audífonos", 12, 12],
+    ["A005", "Webcam", -2, 6]
+]
+
+# Contadores para el resumen
+reabastecer = 0
+suficiente = 0
+justo = 0
+invalido = 0
+
+print("=" * 50)
+print("        REPORTE DE CONTROL DE INVENTARIO")
+print("=" * 50)
+
+for articulo in inventario:
+
+    codigo = articulo[0]
+    nombre = articulo[1]
+    stock_actual = articulo[2]
+    stock_minimo = articulo[3]
+
+    cantidad = calcular_pedido(stock_actual, stock_minimo)
+
+    # Estado del artículo
+    if stock_actual < 0:
+        estado = "⚠ Stock inválido"
+        invalido += 1
+
+    elif stock_actual < stock_minimo:
+        estado = "🔴 Reabastecer"
+        reabastecer += 1
+
+    elif stock_actual == stock_minimo:
+        estado = "🟡 Stock justo"
+        justo += 1
+
+    else:
+        estado = "🟢 Stock suficiente"
+        suficiente += 1
+
+    print(f"""
+Código:             {codigo}
+Artículo:           {nombre}
+Stock actual:       {stock_actual}
+Stock mínimo:       {stock_minimo}
+Cantidad a pedir:   {cantidad}
+Estado:             {estado}
+""")
+
+    print("-" * 50)
+
+print("\n============== RESUMEN ==============")
+print(f"Artículos revisados:   {len(inventario)}")
+print(f"Reabastecer:           {reabastecer}")
+print(f"Stock suficiente:      {suficiente}")
+print(f"Stock justo:           {justo}")
+print(f"Stock inválido:        {invalido}")
+print("=" * 37)
